@@ -45,8 +45,7 @@ rsvg_loader_CFLAGS = \
 rsvg_loader_LDFLAGS = \
 	$(AM_LDFLAGS)
 rsvg_loader_LDADD = \
-	$(GDK_PIXBUF_LIBS) \
-	/usr/local/lib/libtiff.la
+	$(GDK_PIXBUF_LIBS)
 EXTRA_rsvg_loader_DEPENDENCIES = libpixbufloader-svg.la gdk-pixbuf-loaders
 
 gdk-pixbuf-loaders: Makefile

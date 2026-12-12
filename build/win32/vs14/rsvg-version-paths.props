@@ -5,7 +5,7 @@
   <PropertyGroup Label="UserMacros">
     <RsvgMajorVersion>2</RsvgMajorVersion>
     <RsvgMinorVersion>40</RsvgMinorVersion>
-    <RsvgMicroVersion>20</RsvgMicroVersion>
+    <RsvgMicroVersion>21</RsvgMicroVersion>
     <ApiVersion>2.0</ApiVersion>
     <VSVer>14</VSVer>
     <GlibEtcInstallRoot>$(SolutionDir)\..\..\..\..\vs$(VSVer)\$(Platform)</GlibEtcInstallRoot>

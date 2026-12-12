@@ -1,9 +1,14 @@
-SUBDIRS = . gdk-pixbuf-loader doc build
+SUBDIRS = . gdk-pixbuf-loader tests tools doc build
 
 NULL =
 BUILT_SOURCES =
 
 lib_LTLIBRARIES = librsvg-@RSVG_API_MAJOR_VERSION@.la
+
+bin_PROGRAMS = rsvg-convert
+if HAVE_GTK_3
+bin_PROGRAMS += rsvg-view-3
+endif
 
 headers = \
 	rsvg.h	\
@@ -122,8 +127,7 @@ rsvg_convert_LDFLAGS = $(AM_LDFLAGS)
 rsvg_convert_LDADD = \
 	$(top_builddir)/librsvg-@RSVG_API_MAJOR_VERSION@.la	\
 	$(RSVG_CONVERT_LIBS) \
-	$(LIBM) \
-	/usr/local/lib/libtiff.la
+	$(LIBM)
 
 rsvg_view_3_SOURCES = \
 	test-display.c \

@@ -14,7 +14,7 @@
 	/>
 	<UserMacro
 		Name="RsvgMicroVersion"
-		Value="20"
+		Value="21"
 	/>
 	<UserMacro
 		Name="ApiVersion"
