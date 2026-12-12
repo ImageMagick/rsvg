@@ -5,6 +5,7 @@
 #include "rsvg-compat.h"
 #include "rsvg-private.h"
 #include "rsvg-defs.h"
+#include "rsvg-css.h"
 #include "rsvg-styles.h"
 #include "rsvg-paint-server.h"
 #include "test-utils.h"
@@ -28,6 +29,13 @@ static void
 assert_equal_color (guint expected, guint actual)
 {
     g_assert_cmphex (expected, ==, actual);
+}
+
+static void
+test_case_insensitive_rgb (void)
+{
+    g_assert_cmphex (rsvg_css_parse_color ("RGB(255,0,0)", NULL), ==, 0xffff0000);
+    g_assert_cmphex (rsvg_css_parse_color ("RgBA(0,255,0,0.5)", NULL), ==, 0x8000ff00);
 }
 
 static void
@@ -121,6 +129,8 @@ main (int argc, char *argv[])
 
     for (i = 0; i < n_fixtures; i++)
         g_test_add_data_func (fixtures[i].test_name, &fixtures[i], (void*)test_value);
+
+    g_test_add_func ("/styles/case-insensitive-rgb", test_case_insensitive_rgb);
 
     result = g_test_run ();
 
