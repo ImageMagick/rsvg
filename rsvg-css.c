@@ -41,7 +41,7 @@
 
 #include <libxml/parser.h>
 
-#include <libcroco/libcroco.h>
+#include <libcroco.h>
 
 #define POINTS_PER_INCH (72.0)
 #define CM_PER_INCH     (2.54)
@@ -839,7 +839,7 @@ rsvg_css_parse_overflow (const char *str, gboolean * inherit)
 }
 
 static void
-rsvg_xml_noerror (void *data, xmlErrorPtr error)
+rsvg_xml_noerror (void *data, const struct _xmlError *error)
 {
 }
 
